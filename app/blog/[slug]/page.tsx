@@ -27,13 +27,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `https://${SITE.domain}/blog/${post.slug}/`;
   const img = post.images[0];
   const bs = blogSeo(post, relatedProducts(post, 4));
+  // social guides get a plain text share card (no product photos in link previews)
+  const guideCard = GUIDE_ONLY.has(post.slug) ? { url: `https://${SITE.domain}/images/social/guide-${post.slug}.png`, width: 1200, height: 630, alt: post.title } : null;
   return {
     title: bs ? distinctTitle(bs.title, bs.h1, { suffix: " | Blog" }) : `${post.title} | ${SITE.name}`,
     description: bs ? bs.meta : post.summary,
     keywords: bs ? bs.keywords : undefined,
     alternates: { canonical: url },
-    openGraph: { title: post.title, description: post.summary, url, type: "article", publishedTime: post.date, images: img ? [{ url: `https://${SITE.domain}${img.src}`, width: img.w, height: img.h, alt: img.alt }] : [] },
-    twitter: { card: "summary_large_image", title: post.title, description: post.summary },
+    openGraph: { title: post.title, description: post.summary, url, type: "article", publishedTime: post.date, images: guideCard ? [guideCard] : img ? [{ url: `https://${SITE.domain}${img.src}`, width: img.w, height: img.h, alt: img.alt }] : [] },
+    twitter: { card: "summary_large_image", title: post.title, description: post.summary, ...(guideCard ? { images: [guideCard.url] } : {}) },
   };
 }
 
