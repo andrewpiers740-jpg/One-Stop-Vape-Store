@@ -27,7 +27,7 @@ export default function PactActPage() {
       intro={
         <>
           <p>The Prevent All Cigarette Trafficking (PACT) Act is a federal law that governs remote sales of cigarettes and, since an amendment signed in December 2020, vapor products too. The e-cigarette provisions took effect on March 27, 2021. This page explains in plain language what that means for you as a buyer, and what {SITE.name} does to comply. It is general information, not legal advice. Products are for adults aged {SITE.compliance.ageThreshold} and over, and nicotine is addictive.</p>
-          <p>For a longer walkthrough, read our guide <Link href="/blog/top-foger-vape-flavors/">the PACT Act explained for vape buyers</Link>.</p>
+          <p>For a longer walkthrough, read our guide <Link href="/blog/pact-act-explained/">the PACT Act explained for vape buyers</Link>.</p>
         </>
       }
       sections={[

@@ -15,6 +15,9 @@ import { SEO_UPDATED, distinctTitle } from "@/lib/seo";
 import { catUrl, productHref } from "@/lib/catUrls";
 
 export const dynamicParams = false;
+
+// Educational guides promoted on social media: no product cards, so the pages stay purely informational.
+const GUIDE_ONLY = new Set(["nicotine-50-mg", "mtl-vape-devices", "pact-act-explained", "how-to-dispose-of-devices-and-batteries", "fda-authorization-basics"]);
 export const generateStaticParams = () => ALL_POSTS.map((p) => ({ slug: p.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -129,7 +132,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           {SITE.compliance.disclaimer} This article is general information for adults, not medical or legal advice. Product laws differ by state and city — check the rules where you live before you buy.
         </p>
 
-        {prods.length > 0 && (
+        {prods.length > 0 && !GUIDE_ONLY.has(post.slug) && (
           <section aria-labelledby="shop-related" className="mt-14">
             <h2 id="shop-related" className="mb-6 text-2xl font-black tracking-tight text-slate-900">Shop related products</h2>
             <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
