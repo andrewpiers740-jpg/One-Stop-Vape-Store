@@ -16,6 +16,15 @@ const SIZES = { xs: 12, sm: 14, md: 16, lg: 20 };
 export default function StarRating({ rating, reviewsCount, size = "sm", showCount = true, className = "" }: StarRatingProps) {
   const px = SIZES[size] || 14;
   const has = typeof rating === "number" && rating > 0 && (reviewsCount || 0) > 0;
+  // no reviews: same five outlined stars, but drawn by one CSS-masked element (see .stars-empty) so the card carries no extra SVGs
+  if (!has) {
+    return (
+      <div className={`inline-flex items-center gap-1.5 ${className}`} aria-label="No reviews yet">
+        <span aria-hidden="true" className="stars-empty text-trust" style={{ width: Math.round(px * 5 * (28 / 24) * 100) / 100, height: px }} />
+        {showCount && <span className="text-[10px] font-medium text-slate-600">No reviews yet</span>}
+      </div>
+    );
+  }
   return (
     <div className={`inline-flex items-center gap-1.5 ${className}`} aria-label={has ? `Rated ${rating!.toFixed(1)} out of 5 from ${reviewsCount} reviews` : "No reviews yet"}>
       <div className="flex items-center gap-0.5" aria-hidden="true">

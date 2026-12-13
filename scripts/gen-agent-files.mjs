@@ -289,6 +289,8 @@ const CSP = [
 // renamed-image redirects live in middleware.js (src/data/image-map.json), not here: Vercel allows max 2,048 routes per deployment
 const vercel = {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  // Only the main branch is built: every Vercel deployment (preview too) stores a full copy of the build (~1 GB), so branch previews are skipped. Exit 0 = skip, exit 1 = build.
+  ignoreCommand: "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ]",
   // apex -> www is configured in Vercel (Project > Domains); a www -> apex rule here would loop, so there is none.
   headers: [
     { source: "/((?!_next|favicon.ico).*)", headers: [
