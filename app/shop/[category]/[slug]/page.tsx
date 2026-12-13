@@ -21,6 +21,8 @@ import { Check, MessageSquare, ShieldCheck, Truck, ChevronRight } from "lucide-r
 import { social } from "@/lib/social";
 
 export const dynamicParams = true;
+// Product pages are rendered on first visit and then cached for 7 days (default is to revalidate far more often, which made every crawl a cache write).
+export const revalidate = 604800;
 
 // SEO titles that more than one product would otherwise share (computed once per server instance)
 let dupSet: Set<string> | null = null;
