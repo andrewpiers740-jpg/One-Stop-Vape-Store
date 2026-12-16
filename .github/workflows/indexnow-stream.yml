@@ -1,0 +1,14 @@
+name: IndexNow (stream changed URLs)
+on:
+  push:
+    branches: [main]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Wait for the Vercel deploy to go live
+        run: sleep 240
+      - name: Ping only the URLs this push changed
+        run: node scripts/indexnow-stream.mjs --diff HEAD~1 HEAD
