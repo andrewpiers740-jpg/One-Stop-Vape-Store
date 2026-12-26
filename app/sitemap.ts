@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { execSync } from "node:child_process";
 import products from "@/src/data/products.json";
 import { SITE, CATEGORIES } from "@/src/config/site";
-import { allCollections, brands, hrefOf, brandHref, pagePath, pageCount as listingPages } from "@/lib/collections";
-import { ALL_POSTS, CATEGORIES as BLOG_CATEGORIES, pageCount } from "@/src/lib/blog";
+import { allCollections, brands, hrefOf, brandHref } from "@/lib/collections";
+import { ALL_POSTS, CATEGORIES as BLOG_CATEGORIES } from "@/src/lib/blog";
 import { catUrl, staticUrl } from "@/lib/urlmap";
 
 // Stable lastmod: the date the source data last changed in git (fixed fallback if git history is unavailable at build).
@@ -52,16 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  // indexable collection, brand and pagination pages
+  // Collection and brand pages, first page only. Page 2+ stays indexable and linked from page 1, but is left out here so Google
+  // spends its crawl on products and guides (337 pagination URLs were queued ahead of them as "Discovered - currently not indexed").
   const listing = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({ url: `${baseUrl}${path}`, lastModified: dataDate, changeFrequency: "weekly" as const, priority });
   const collectionPages: MetadataRoute.Sitemap = [
     listing("/brands/", 0.6),
-    ...allCollections.filter((c) => c.kind !== "all" || listingPages(c.products.length) > 1).flatMap((c) =>
-      Array.from({ length: listingPages(c.products.length) }, (_, i) => i + 1)
-        .filter((n) => !(c.kind === "all" && n === 1))
-        .map((n) => listing(pagePath(hrefOf(c), n), n === 1 ? 0.6 : 0.4)),
-    ),
-    ...brands.flatMap((b) => Array.from({ length: listingPages(b.count) }, (_, i) => i + 1).map((n) => listing(pagePath(brandHref(b.slug), n), n === 1 ? 0.6 : 0.4))),
+    ...allCollections.filter((c) => c.kind !== "all").map((c) => listing(hrefOf(c), 0.6)),
+    ...brands.map((b) => listing(brandHref(b.slug), 0.6)),
   ];
 
   const productPages: MetadataRoute.Sitemap = products.map((prod: any) => ({
@@ -78,10 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
     images: p.images.map((i) => `${baseUrl}${i.src}`),
   }));
-  const blogIndexes: MetadataRoute.Sitemap = [
-    ...Array.from({ length: pageCount() - 1 }, (_, i) => `${baseUrl}/blog/page/${i + 2}/`),
-    ...BLOG_CATEGORIES.map((c) => `${baseUrl}/blog/category/${c.slug}/`),
-  ].map((url) => ({ url, lastModified: dataDate, changeFrequency: "weekly" as const, priority: 0.4 }));
+  const blogIndexes: MetadataRoute.Sitemap = BLOG_CATEGORIES.map((c) => `${baseUrl}/blog/category/${c.slug}/`).map((url) => ({ url, lastModified: dataDate, changeFrequency: "weekly" as const, priority: 0.4 }));
 
   return [...pages, ...categoryPages, ...collectionPages, ...productPages, ...blogPosts, ...blogIndexes];
 }

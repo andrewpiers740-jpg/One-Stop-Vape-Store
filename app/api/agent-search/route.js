@@ -57,6 +57,8 @@ export async function GET(request) {
   return new Response(md, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      // agent endpoint, not a page: keep it out of search indexes (GSC listed it as "Crawled - currently not indexed")
+      "X-Robots-Tag": "noindex",
       "Accept-Query": "application/x-www-form-urlencoded",
       "x-markdown-tokens": String(Math.ceil(md.length / 4)),
       "Access-Control-Allow-Origin": "*",
