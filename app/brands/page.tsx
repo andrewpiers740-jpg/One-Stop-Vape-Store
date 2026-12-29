@@ -6,7 +6,7 @@ import { brands, brandHref } from "@/lib/collections";
 import { withSocial } from "@/lib/social";
 
 const pageMeta = {
-  title: `Vape Brands A–Z: Geek Bar, Lost Mary, Foger and more | ${SITE.name}`,
+  title: `Vape Brands A–Z: Geek Bar, Lost Mary, Foger | ${SITE.name}`,
   description: `Browse all ${brands.length} vape, nixodine and nicotine pouch brands at ${SITE.name}. One page per brand with every product, price and variation. Adults 21+ only.`,
   alternates: { canonical: `https://${SITE.domain}/brands/` },
 };
